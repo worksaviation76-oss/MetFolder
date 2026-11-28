@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load static %}{% block content %}<h2>Bulk create international folders</h2><p class="mute">Fill the shared parts once, then add one row per flight. Each row becomes its own folder in New entry.</p>
+<form method="post" enctype="multipart/form-data" id="folderform" data-kind="intl">{% csrf_token %}
+<div class="card"><h2>Flight detail (shared by every flight)</h2><div class="grid"><div><label>Issue date</label>{{ form.issue_date }}</div><div><label>Route (four routes)</label>{{ form.sector }}</div><div><label>Departure</label>{{ form.departure }}</div></div></div>
+<div class="card"><h2>Flights</h2><table id="flights"><tr><th>Departure time</th><th>Destination (route only)</th><th>Flight number (destination only)</th><th></th></tr></table>
+<p><button type="button" class="btn ghost sm" id="addflight">+ Add flight</button> <button type="button" class="btn ghost sm" id="fillall">Fill all flights of the route</button></p><datalist id="dl-dest"></datalist></div>
+<div class="card"><h2>Current observation</h2><textarea name="current_weather" class="rich" id="id_current_weather"></textarea></div>
+<div class="card">{% include "partials/dropzone.html" with name="satellite_image" label="Satellite image" %}</div>
+<div class="card"><h2>Enroute TAF</h2><div class="rowbar"><button type="button" class="btn ghost sm" data-fetch="sector">Fetch TAF for the route</button></div><textarea name="enroute_taf" class="rich" id="id_enroute_taf"></textarea></div>
+<div class="card grid">{% include "partials/dropzone.html" with name="fax_chart" label="FAX chart" %}{% include "partials/dropzone.html" with name="sigwx_chart" label="SIGWX chart" %}</div>
+<p><button class="btn">Create folders</button> <a class="btn ghost" href="{% url 'folder_list' 'intl' %}">Back to list</a></p></form>{% endblock %}
+{% block scripts %}<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script><script src="{% static 'js/folder.js' %}"></script>{% endblock %}

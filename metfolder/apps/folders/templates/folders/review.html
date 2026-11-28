@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="rowbar noprint"><h2 style="margin:0">Review {{ folder.get_kind_display|lower }} report #{{ folder.pk }}</h2><span class="tag t-{{ folder.status }}">{{ folder.get_status_display }}</span><span class="sp"></span>
+{% if user.can_edit and user.is_staff_role %}<a class="btn ghost sm" href="{% url 'folder_edit' folder.pk %}">Edit</a>{% endif %}{% if user.is_staff_role %}<a class="btn ghost sm" href="{% url 'folder_history' folder.pk %}">History</a>{% endif %}<a class="btn ghost sm" href="{% if folder.kind == 'INTL' %}{% url 'folder_list' 'intl' %}{% else %}{% url 'folder_list' 'dom' %}{% endif %}">Back to list</a></div>
+{% if can_decide %}<div class="card noprint rowbar"><span>Check the folder, then approve it or send it back with a reason.</span><span class="sp"></span>
+<form method="post" action="{% url 'folder_approve' folder.pk %}" onsubmit="return confirm('Approve this folder? Are you sure?')">{% csrf_token %}<button class="btn ok">Approve</button></form>
+<form method="post" action="{% url 'folder_revert' folder.pk %}" class="rowbar" onsubmit="return this.reason.value.trim()?confirm('Send back? Are you sure?'):(alert('A reason is required'),false)">{% csrf_token %}<input name="reason" placeholder="Reason (required)" style="width:200px"><input name="comment" placeholder="Comment" style="width:200px"><button class="btn red">Revert</button></form></div>{% endif %}
+<form method="get" class="card noprint rowbar"><b>Print options</b><input type="hidden" name="apply" value="1">
+<select name="paper"><option {% if sel.paper == 'A4' %}selected{% endif %}>A4</option><option {% if sel.paper == 'A3' %}selected{% endif %}>A3</option></select>
+<select name="orient"><option value="portrait">Portrait</option><option value="landscape" {% if sel.orient == 'landscape' %}selected{% endif %}>Landscape</option></select>
+<select name="margin"><option value="normal">Normal margins</option><option value="narrow" {% if sel.margin == 'narrow' %}selected{% endif %}>Narrow margins</option></select>
+{% for s in sections %}<label style="margin:0"><input type="checkbox" name="show" value="{{ s }}" {% if s not in hide %}checked{% endif %}> {{ s }}</label>{% endfor %}
+<button class="btn sm">Apply</button><button type="button" class="btn ghost sm" onclick="window.print()">Print</button><a class="btn ghost sm" href="{% url 'folder_pdf' folder.pk %}?{{ qs }}">Download PDF</a></form>
+<style>@page{size:{{ paper }} {{ orient }};margin:{{ margin }}}</style><div class="sheetwrap">{% include "folders/_sheet.html" %}</div>{% endblock %}

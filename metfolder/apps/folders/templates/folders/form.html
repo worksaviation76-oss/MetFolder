@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load static %}{% block content %}
+<h2>{% if folder %}Edit{% else %}New{% endif %} {% if kind == 'intl' %}international{% else %}domestic{% endif %} folder</h2>
+{% if folder.status == 'reverted' %}<div class="msg error"><b>Reverted:</b> {{ folder.revert_reason }}{% if folder.revert_comment %} — {{ folder.revert_comment }}{% endif %}</div>{% endif %}
+<form method="post" enctype="multipart/form-data" id="folderform" data-kind="{{ kind }}">{% csrf_token %}{{ form.non_field_errors }}
+<div class="card"><h2>Flight detail</h2><div class="grid">
+<div><label>Issue date</label>{{ form.issue_date }}{{ form.issue_date.errors }}</div>
+{% if kind == 'intl' %}<div><label>Departure time</label>{{ form.departure_time }}{{ form.departure_time.errors }}</div>
+<div><label>1. Route</label>{{ form.sector }}{{ form.sector.errors }}</div><div><label>Departure</label>{{ form.departure }}{{ form.departure.errors }}</div>
+<div><label>2. Destination (choose from the route, or type)</label><input name="destination" id="id_destination" list="dl-dest" value="{{ form.destination.value|default:'' }}" autocomplete="off">{{ form.destination.errors }}</div>
+<div><label>3. Flight number (flights of the destination, or type)</label><input name="flight_no" id="id_flight_no" list="dl-flights" value="{{ form.flight_no.value|default:'' }}" autocomplete="off">{{ form.flight_no.errors }}</div>
+<datalist id="dl-dest"></datalist><datalist id="dl-flights"></datalist>{% endif %}</div></div>
+{% if kind == 'intl' %}
+<div class="card"><h2>Current observation</h2><textarea name="current_weather" class="rich" id="id_current_weather">{{ form.current_weather.value|default:'' }}</textarea></div>
+<div class="card">{% include "partials/dropzone.html" with name="satellite_image" label="Satellite image" img=form.instance.satellite_image %}</div>
+<div class="card"><h2>Enroute terminal aerodrome forecast (TAF)</h2><div class="rowbar"><label style="margin:0">Enroute TAF</label><select id="tafsector"><option value="">Select route</option>{% for s in sectors %}<option value="{{ s.pk }}">{{ s.name }}</option>{% endfor %}</select><button type="button" class="btn ghost sm" data-fetch="sector">Fetch TAF</button></div>
+<textarea name="enroute_taf" class="rich" id="id_enroute_taf">{{ form.enroute_taf.value|default:'' }}</textarea></div>
+<div class="card grid">{% include "partials/dropzone.html" with name="fax_chart" label="FAX chart" img=form.instance.fax_chart %}{% include "partials/dropzone.html" with name="sigwx_chart" label="SIGWX chart" img=form.instance.sigwx_chart %}</div>
+{% else %}
+<div class="card"><h2>Weather</h2><div class="rowbar"><select id="icao"><option>VNKT</option><option>VNPR</option><option>VNBW</option></select>
+<button type="button" class="btn ghost sm" data-fetch="metar" data-target="id_metar">Fetch METAR</button><button type="button" class="btn ghost sm" data-fetch="taf" data-target="id_taf">Fetch TAF</button></div>
+<div class="grid"><div><label>METAR</label>{{ form.metar }}</div><div><label>TAF</label>{{ form.taf }}</div><div><label>SIGMET</label>{{ form.sigmet }}</div><div><label>Forecast</label>{{ form.forecast }}</div><div><label>High altitude forecast</label>{{ form.high_alt_forecast }}</div></div></div>
+<div class="card grid">{% include "partials/dropzone.html" with name="satellite_image" label="Satellite image" img=form.instance.satellite_image %}{% include "partials/dropzone.html" with name="fax_chart" label="FAX chart" img=form.instance.fax_chart %}{% include "partials/dropzone.html" with name="high_alt_chart" label="High altitude chart" img=form.instance.high_alt_chart %}</div>
+{% endif %}
+<p><button class="btn">{% if folder.status == 'reverted' %}Save and resubmit{% else %}Save report{% endif %}</button> <a class="btn ghost" href="{% url 'folder_list' kind %}">Back to list</a></p></form>{% endblock %}
+{% block scripts %}<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script><script src="{% static 'js/folder.js' %}"></script>{% endblock %}

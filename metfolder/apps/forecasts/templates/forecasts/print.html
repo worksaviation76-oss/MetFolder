@@ -1,0 +1,2 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:A4;margin:15mm}body{font:12px/1.4 Arial,sans-serif}h2{text-align:center}td,th{font-size:11px}.hd{text-align:center;color:#c00;font-weight:700}</style></head><body>
+<div class="hd">{% for l in ORG_HEADER %}<div>{{ l }}</div>{% endfor %}</div><h2>{{ fc.template.header_text|default:"Weather Forecast" }}: {{ fc.title }}</h2>{% include "forecasts/_body.html" %}<p>{{ fc.template.footer_text }}{% if fc.approved_label %} · Approved by {{ fc.approved_label }}{% endif %}</p></body></html>

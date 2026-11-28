@@ -1,0 +1,2 @@
+<div class="pager">{% if page.has_previous %}<a href="?{% querystring page=page.previous_page_number %}">{% if filtered %}Previous{% else %}Newer{% endif %}</a>{% endif %}
+<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?{% querystring page=page.next_page_number %}">{% if filtered %}Next{% else %}Older{% endif %}</a>{% endif %}</div>

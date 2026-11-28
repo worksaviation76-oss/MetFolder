@@ -1,0 +1,3 @@
+<div class="dz" data-dz="{{ name }}"><label>{{ label }}</label>
+<div class="dzbox" tabindex="0">Drag &amp; drop an image here, or click to choose<img class="dzprev" {% if img %}src="{{ img.url }}"{% else %}hidden{% endif %} alt=""></div>
+<input type="file" name="{{ name }}" accept="image/*" hidden><input type="hidden" name="remove_{{ name }}" value=""><button type="button" class="btn red sm dzrm" {% if not img %}hidden{% endif %}>Remove</button></div>

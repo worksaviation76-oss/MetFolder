@@ -1,0 +1,3 @@
+{% for d in days %}<h3>Day {{ forloop.counter }} · {{ d.date }}</h3><table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse"><tr><th>Place</th><th>Morning</th><th>Afternoon</th><th>Evening</th><th>Min–Max °C</th></tr>
+{% for p in d.places %}<tr><td><b>{{ p.name }}</b></td>
+<td>{% include "forecasts/_slot.html" with s=p.slots.M %}</td><td>{% include "forecasts/_slot.html" with s=p.slots.A %}</td><td>{% include "forecasts/_slot.html" with s=p.slots.E %}</td><td>{{ p.min }} – {{ p.max }}</td></tr>{% endfor %}</table>{% endfor %}
