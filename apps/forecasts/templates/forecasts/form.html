@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load static %}{% block content %}<h2>{% if fc %}Edit{% else %}New{% endif %} demand forecast</h2>
+<form method="post" id="fcform">{% csrf_token %}{% if req %}<input type="hidden" name="request_id" value="{{ req.pk }}">{% endif %}<input type="hidden" name="data" id="fcdata">
+<div class="card grid"><div><label>Title</label><input name="title" value="{{ title }}" required></div><div><label>Template</label><select name="template"><option value="">Manual (same format)</option>{% for t in templates %}<option value="{{ t.pk }}" {% if fc.template_id == t.pk or not fc and t.is_default %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></div>
+<div><label>Days (1 to 7)</label><select id="ndays"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div></div>
+<div class="card"><div class="daytabs" id="daytabs"></div><div class="rowbar"><label style="margin:0"><input type="checkbox" id="copyon"> Enable Copy Data</label>
+<span id="copybox" hidden><select id="copysrc"><option value="">This forecast</option>{% for o in others %}<option value="{{ o.pk }}">#{{ o.pk }} {{ o.title }}</option>{% endfor %}</select><select id="copyday"></select><button type="button" class="btn ghost sm" id="copygo">Copy into this day</button></span></div>
+<div id="places"></div><button type="button" class="btn ghost sm" id="addplace">+ Add place</button></div>
+<p><button class="btn">Save</button> <a class="btn ghost" href="{% url 'forecast_list' %}">Cancel</a></p></form>
+{{ conditions|json_script:"conds" }}{{ initial|json_script:"init" }}{% endblock %}
+{% block scripts %}<script src="{% static 'js/forecast.js' %}"></script>{% endblock %}

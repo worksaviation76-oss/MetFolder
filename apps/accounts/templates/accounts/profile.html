@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}<h2>Profile</h2>
+{% if user.must_change_password %}<div class="msg error">Choose your own password before using MetFolder.</div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card"><div class="grid">
+<div><label>First name</label><input name="first_name" value="{{ user.first_name }}"></div><div><label>Last name</label><input name="last_name" value="{{ user.last_name }}"></div>
+<div><label>Email</label><input name="email" type="email" value="{{ user.email }}" required></div><div><label>Phone</label><input name="mobile" value="{{ user.mobile }}"></div>
+<div><label>Profile picture</label><input type="file" name="photo" accept="image/*">{% if user.photo %}<img src="{{ user.photo.url }}" height="60" alt="">{% endif %}</div>
+<div><label>Signature (printed on approved folders)</label><input type="file" name="signature" accept="image/*">{% if user.signature %}<img src="{{ user.signature.url }}" height="50" alt="">{% endif %}</div></div>
+<h2 style="margin-top:16px">Change password</h2><p class="mute">Leave empty to keep your password. 8+ characters with upper case, lower case, a number and a symbol.</p>
+<div class="grid"><div><label>New password</label><span class="pw"><input type="password" name="new_password" id="np" autocomplete="new-password"><button type="button" data-eye>👁</button></span></div>
+<div><label>Confirm password</label><span class="pw"><input type="password" name="confirm_password" id="cp" autocomplete="new-password"><button type="button" data-eye>👁</button></span><small id="pwm"></small></div>
+<div><label>Quick-login PIN (4 to 8 digits, optional)</label><input name="pin" inputmode="numeric" autocomplete="off"></div></div>
+<p><button class="btn">Save</button></p></form>{% endblock %}

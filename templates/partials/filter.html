@@ -1,0 +1,5 @@
+<form method="get" class="filter">{% if tab %}<input type="hidden" name="tab" value="{{ tab }}">{% endif %}<input type="hidden" name="f" value="1">
+<label>From<input type="datetime-local" name="from" value="{{ d_from }}"></label><label>To<input type="datetime-local" name="to" value="{{ d_to }}"></label>
+<label>Rows<input type="number" name="rows" min="1" max="100" value="{{ rows }}" style="width:80px"></label>
+<button class="btn">Filter</button><a class="btn ghost" href="?{% if tab %}tab={{ tab }}{% endif %}">Reset</a>
+<a class="btn ok" href="?{{ request.GET.urlencode }}&export=xlsx">Excel</a><a class="btn ghost" href="?{{ request.GET.urlencode }}&export=csv">CSV</a></form>
