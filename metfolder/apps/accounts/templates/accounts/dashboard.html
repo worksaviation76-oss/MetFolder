@@ -1,1 +1,0 @@
-{% extends "base.html" %}{% block content %}<h2>Dashboard</h2><div class="grid">{% for t,u,k,n in cards %}<a class="card" href="{% url u **k %}" style="text-decoration:none;color:inherit"><h2>{{ t }}</h2><b style="font-size:28px">{{ n }}</b> <span class="mute">folders</span></a>{% endfor %}</div>{% endblock %}

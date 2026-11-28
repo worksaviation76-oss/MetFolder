@@ -1,8 +1,0 @@
-{% autoescape off %}Hello {{ user.get_username }},
-
-Use this link to choose a new MetFolder password. It works once and expires in 5 minutes:
-
-{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
-
-If you did not ask for this, ignore this email.
-{% endautoescape %}

@@ -1,2 +1,0 @@
-{% extends "base.html" %}{% block anon %}<div class="login card"><h1>{{ title }}</h1><p class="mute">{{ hint }}</p>
-{% if form %}<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Continue</button></form>{% endif %}<p><a href="{% url 'login' %}">Back to sign in</a></p></div>{% endblock %}

@@ -1,3 +1,0 @@
-{% extends "base.html" %}{% block content %}<h2>History: {{ folder.title }}</h2><p><a class="btn ghost sm" href="{% url 'folder_review' folder.pk %}">Back to review</a></p>
-<div class="card"><h2>Approved versions</h2>{% for v,ch in rows %}<p><b>Version {{ v.number }}</b> · {{ v.at|date:"Y-m-d H:i" }} · approved by {{ v.approved_label }}<br><span class="mute">{{ ch|join:", " }}</span></p>{% empty %}<p class="mute">No approved version yet.</p>{% endfor %}</div>
-<div class="card"><h2>Activity</h2><table>{% for e in events %}<tr><td>{{ e.at|date:"Y-m-d H:i" }}</td><td>{{ e.by.display_name|default:e.by_name }}{% if not e.by %} (removed){% endif %}</td><td>{{ e.action }}</td><td class="mute">{{ e.note }}</td></tr>{% endfor %}</table></div>{% endblock %}

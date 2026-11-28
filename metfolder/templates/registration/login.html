@@ -1,4 +1,0 @@
-{% extends "base.html" %}{% block anon %}<div class="login card"><h1>MetFolder</h1><p class="mute">Nepal Meteorological Department · Aviation weather folders</p>
-{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
-<form method="post">{% csrf_token %}{{ form.non_field_errors }}<label>Username or email{{ form.username }}</label><label>Password<span class="pw">{{ form.password }}<button type="button" data-eye>👁</button></span></label>
-<button class="btn">Sign in</button></form><p><a href="{% url 'password_reset' %}">Forgot password?</a> · <a href="{% url 'pin_login' %}">Sign in with PIN</a></p></div>{% endblock %}

@@ -1,3 +1,0 @@
-{% extends "base.html" %}{% block anon %}<div class="login card"><h1>PIN sign-in</h1>{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
-<form method="post">{% csrf_token %}<label>Username<input name="username" autocomplete="username" required></label><label>PIN<input name="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
-<button class="btn">Sign in</button></form><p><a href="{% url 'login' %}">Use password instead</a></p></div>{% endblock %}
